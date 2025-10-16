@@ -1,0 +1,13 @@
+﻿@model ElibraryManagemenet.Models.Item
+@{
+    ViewData["Title"] = "Delete";
+}
+<h1>Are u Sure that u want to delete this Item!!!!!</h1>
+<p> @Model.Name</p>
+<p> @Model.Author</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+<a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+

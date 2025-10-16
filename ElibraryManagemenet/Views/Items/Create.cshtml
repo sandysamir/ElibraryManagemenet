@@ -1,0 +1,46 @@
+﻿@model ElibraryManagemenet.Models.Item
+@{
+    ViewData["Title"] = "Create";
+}
+<h3>Create an Item</h3>
+<form asp-action="Create"post">
+    <div class="form-group">
+        <label for="Name">Name</label>
+        <input type="text" class="form-control" asp-for="Name" placeholder="Enter book name" required />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="Author">Author</label>
+        <input type="text" class="form-control" asp-for="Author" placeholder="Enter author name" required />
+        <span asp-validation-for="Author" class="text-danger"></span>
+    </div>
+      <div class="form-group">
+        <label for="ISBN">ISBN</label>
+        <input type="text" class="form-control" asp-for="ISBN" placeholder="Enter ISBN number" pattern="\d{10}|\d{13}" title="Enter a valid 10 or 13 digit ISBN" />
+        <span asp-validation-for="ISBN" class="text-danger"></span>
+    </div>
+      <div class="form-group">
+        <label for="PublishedYear">PublishedYear</label>
+        <input type="number" class="form-control" asp-for="PublishedYear" placeholder="e.g. 2024" min="1800" max="2099" />
+        <span asp-validation-for="PublishedYear" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="Category">Category</label>
+        <select class="form-select" asp-for="Category">
+            <option value="">-- Select Category --</option>
+            <option>Fiction</option>
+            <option>Non-Fiction</option>
+            <option>Science</option>
+            <option>Technology</option>
+            <option>History</option>
+            <option>Other</option>
+        </select>
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+    <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" asp-for="IsAvailable" id="IsAvailable" />
+        <label class="form-check-label" for="IsAvailable">Is Available</label>
+    </div>
+
+    <button type="Submit" class=" btn btn-primary p-1">Add</button>
+</form>
